@@ -24,3 +24,6 @@ winamp
 управление через audtool.md
 *.deb
 issue.md
+audbridge-launch.sh
+aud2json.js
+release-notes.sh
