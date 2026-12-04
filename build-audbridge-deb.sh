@@ -5,7 +5,7 @@
 # Installation: dpkg -i ~/mpvbridge-audbridge_*_all.deb
 set -euo pipefail
 
-VERSION="0.1.0"
+VERSION="0.1.1"
 PKG="audbridge"
 SRC="${1:-$PWD/audbridge.js}"
 
