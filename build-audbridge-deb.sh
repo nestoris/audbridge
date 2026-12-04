@@ -89,6 +89,8 @@ Description: MPVBridge-compatible daemon for Audacious (Termux)
  demand before exec'ing Audacious.
 EOF
 
+chmod 0755 "$ROOT/DEBIAN"
+chmod 0644 "$ROOT"/DEBIAN/*
 OUT="$PWD/${PKG}_${VERSION}_all.deb"
 if ! dpkg-deb --root-owner-group --build "$ROOT" "$OUT" 2>/dev/null; then
     dpkg-deb --build "$ROOT" "$OUT"
