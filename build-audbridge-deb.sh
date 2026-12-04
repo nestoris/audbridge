@@ -40,8 +40,9 @@ LOGFILE="$LOGDIR/daemon.log"
 mkdir -p "$LOGDIR"
 
 # Ротация лога: не более 1 МБ + одна предыдущая копия.
-if [ -f "$LOGFILE" ] && [ "$(wc -c <"$LOGFILE")" -gt 1048576 ]; then
-    mv -f "$LOGFILE" "$LOGFILE.1"
+if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
+    apid=$(pgrep -o audacious 2>/dev/null || true)
+    [ -n "$apid" ] && export DBUS_SESSION_BUS_ADDRESS="$(tr '\0' '\n' </proc/$apid/environ | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p')"
 fi
 
 # Подхват адреса шины, когда демон запущен не из XFCE-сессии (RUN_COMMAND).
@@ -51,9 +52,9 @@ fi
 
 if ! (exec 3<>/dev/tcp/127.0.0.1/7355) 2>/dev/null; then
     # Вежливо, затем жёстко — и только свои процессы.
-    pkill -f "$DAEMON" 2>/dev/null || true
+    pkill -f "$DAEMON\$" 2>/dev/null || true
     sleep 0.2
-    pkill -9 -f "$DAEMON" 2>/dev/null || true
+    pkill -9 -f "$DAEMON\$" 2>/dev/null || true
     nohup cjs "$DAEMON" </dev/null >>"$LOGFILE" 2>&1 &
     disown
     for _ in $(seq 1 40); do
