@@ -5,6 +5,9 @@ Audbridge speaks the [mpvbridge](https://github.com/kpg-anon/mpvbridge) line-JSO
 
 Also ships `audbridge-launch`, a wrapper that starts the daemon on demand before exec'ing Audacious.
 
+## Screenshots:
+[![](screen1_th.jpg)](screen1.jpg) [![](screen2_th.jpg)](screen2.jpg)
+
 ## Requirements:
 `cjs, audacious` in Termux and MPVBridge on your Android device. A D-Bus session bus must be running (e.g. under XFCE in Termux:X11).
 
